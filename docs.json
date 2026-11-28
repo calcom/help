@@ -71,6 +71,10 @@
       "destination": "/event-types/eventtype-specific-checking-for-conflicts"
     },
     {
+      "source": "/event-types/sponsor",
+      "destination": "/event-types/event-types"
+    },
+    {
       "source": "/help/availabilities/multiple-slots",
       "destination": "/availabilities/multiple-slots"
     }
@@ -164,7 +168,6 @@
                   "event-types/create-first-event",
                   "event-types/create-recurring",
                   "event-types/display-issues",
-                  "event-types/sponsor",
                   "event-types/symbolic-issues",
                   "event-types/user-booking-limits",
                   {
