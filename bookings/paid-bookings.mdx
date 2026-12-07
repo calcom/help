@@ -37,12 +37,20 @@ For setup details, see [how to receive payments](/event-types/how-to-receive-pay
 2. In **Payments & Seats**, turn on **Paid booking** and select your payment app. For Stripe, choose **Collect payment on booking**.
 3. Under **Duration pricing**, choose **Price per duration**. Enter a price for every duration you offer, or enter 0 for a free duration. Choose the currency and click **Save**. Choose **One price** instead to charge the same amount for every duration.
 
+<Frame>
+  <img src="/images/paid-bookings/duration-pricing.png" alt="Duration pricing with a separate price for 30-minute and 60-minute bookings" />
+</Frame>
+
 ## Sell paid add-ons
 
 1. In **Payments & Seats**, under **Add-ons**, click **Add add-on**.
 2. Choose **One extra** for an optional extra, **Choose one** for a single selection, **Choose multiple** for several selections, or **Quantity** for an extra sold by the unit.
 3. Enter the label and prices. For **Quantity**, set a unit price and the minimum and maximum quantities. Turn on **Booker must choose** if the booker must select an option or enter a positive quantity.
 4. Click **Add**, then **Save** on the Link.
+
+<Frame>
+  <img src="/images/paid-bookings/paid-add-ons.png" alt="Add add-on dialog with four add-on types and the Booker must choose option" />
+</Frame>
 
 <Note>
   Duration pricing and paid add-ons are available for eligible individual, non-recurring bookings. They can't be used with seats or **Charge no-show fee**. If you switch to an incompatible setup, remove the paid add-ons before saving.
@@ -52,4 +60,12 @@ For setup details, see [how to receive payments](/event-types/how-to-receive-pay
 
 With **Price per duration**, the duration picker shows the price for each length. The booking form shows the selected price, any extras, and the total before the booker pays. If the price changes before the booking is submitted, the booker reviews the new total and clicks **Continue with this price**.
 
+<Frame>
+  <img src="/images/paid-bookings/booker-price-review.png" alt="Booking form highlighting the price of the selected duration and the total before confirmation" />
+</Frame>
+
 For a Link with an in-person location, choose **At location** under **Select a payment app** to collect payment in person. There is no online checkout. The confirmation shows the agreed breakdown and the amount due under **Pay at location**.
+
+<Frame>
+  <img src="/images/paid-bookings/pay-at-location.png" alt="Booking confirmation showing the Pay at location breakdown and the total due in person" />
+</Frame>
