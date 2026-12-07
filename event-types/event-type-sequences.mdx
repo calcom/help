@@ -1,0 +1,35 @@
+---
+title: "Event type sequences"
+description: "Let guests book several team Links back to back from one booking page."
+---
+
+Use an event type sequence when several meetings need to happen back to back. For example, a candidate can pick one start time for a recruiter screening followed by a technical interview.
+
+## Create a sequence
+
+If your team belongs to an organization, create a sequence through API v2. Authenticate as a team member with permission to create Links and send a request to `POST /v2/organizations/{orgId}/teams/{teamId}/event-type-sequences`.
+
+Give the sequence a title and a slug that your team isn't already using for a Link or sequence. In `segments`, list the IDs of your team's Collective or Round Robin Links in the order guests should book them.
+
+```json
+{
+  "title": "Engineering interview loop",
+  "slug": "engineering-interview-loop",
+  "segments": [
+    { "eventTypeId": 7250914 },
+    { "eventTypeId": 8072613 }
+  ]
+}
+```
+
+## Share the booking page
+
+Copy `data.bookingUrl` from the API response and share it with guests. The booking page shows the meetings in order and offers start times when all of them fit back to back. The guest chooses one start time for the whole sequence, and each meeting gets its own booking.
+
+If the team doesn't have a slug, the API returns no booking URL.
+
+## Get notified when someone books a sequence
+
+In **Settings** > **Developer** > **Webhooks**, click **New** and select your team. Enter your **Subscriber URL**, choose **Sequence booking created** under **Event triggers**, and save the webhook.
+
+The webhook sends `SEQUENCE_BOOKING_CREATED` with the sequence, the booked time block, and the individual bookings in order.
