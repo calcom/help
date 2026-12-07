@@ -277,6 +277,7 @@
                       "event-types/managed-events",
                       "event-types/round-robin",
                       "event-types/collective-events",
+                      "event-types/event-type-sequences",
                       "event-types/dynamic",
                       "event-types/setup-location"
                     ]
