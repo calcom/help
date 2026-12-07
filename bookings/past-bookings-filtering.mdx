@@ -1,19 +1,20 @@
 ---
 title: "Filter bookings by date"
-description: "Filter your bookings list by when bookings take place or by when they were created."
+description: "Filter bookings by when they take place, when they were created, or when they were last updated."
 ---
 
-The **Past** tab in Bookings shows all of your past bookings. To narrow the list down, add a date filter from the **Filter** button at the top of the bookings list. There are two date filters:
+To narrow down the bookings list, add a date filter from the **Filter** button at the top of the list:
 
 - **Date range** filters by when the booking takes place.
 - **Created at** filters by when the booking was made, no matter when it's scheduled.
+- **Updated at** filters by when the booking last changed, not when it's scheduled. It's available on **Upcoming**, **Unconfirmed**, and **Recurring**, but not on **Past** or **Canceled**.
 
 For example, use **Created at** to find every booking that came in last week, including bookings scheduled for next month.
 
 ## Add a date filter
 
 1. Go to **Bookings** and pick a tab, such as **Past**.
-2. Click **Filter** and choose **Date range** or **Created at**.
+2. Click **Filter** and choose **Date range**, **Created at**, or **Updated at** when available.
 3. Choose one of the preset options, or pick your own start and end dates on the calendar:
    - **Today**
    - **Last 7 days**
@@ -27,13 +28,17 @@ For example, use **Created at** to find every booking that came in last week, in
   <img src="/images/bookings/created-at-filter.png" alt="The Created at date filter on the Past bookings tab, with the preset options and calendar open" />
 </Frame>
 
-The filter appears as a pill at the top of the list, and the list updates to show the matching bookings. You can use both filters at the same time.
+<Frame>
+  <img src="/images/bookings/updated-at-filter.png" alt="The Updated at option in the Filter menu on the Upcoming bookings tab" />
+</Frame>
+
+The filter appears as a pill at the top of the list, and the list updates to show the matching bookings. You can combine date filters.
 
 ## How the date filters work
 
-- **Created at** only offers past dates, because a booking can't have been created in the future. It's available on every bookings tab.
-- **Date range** only offers dates that fit the tab you're on: past dates on **Past**, future dates on **Upcoming**, **Unconfirmed**, and **Recurring**, and any date on **Cancelled**.
-- Both filters include the whole first and last day you select.
+- **Created at** and **Updated at** only offer dates up to today. **Created at** is available on every bookings tab.
+- **Date range** only offers dates that fit the tab you're on: past dates on **Past**, future dates on **Upcoming**, **Unconfirmed**, and **Recurring**, and any date on **Canceled**.
+- Date filters include the whole first and last day you select.
 
 ## Remove or save filters
 
