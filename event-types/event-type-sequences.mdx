@@ -9,7 +9,7 @@ Use an event type sequence when several meetings need to happen back to back. Fo
 
 If your team belongs to an organization, create a sequence through API v2. Authenticate as a team member with permission to create Links and send a request to `POST /v2/organizations/{orgId}/teams/{teamId}/event-type-sequences`.
 
-Give the sequence a title and a slug that your team isn't already using for a Link or sequence. In `segments`, list the IDs of your team's Collective or Round Robin Links in the order guests should book them.
+Give the sequence a title and a slug that your team isn't already using for a Link or sequence. In `segments`, list the IDs of your team's Collective or Round Robin Links in the order guests should book them. Each Link needs at least one eligible host.
 
 ```json
 {
@@ -27,6 +27,10 @@ Give the sequence a title and a slug that your team isn't already using for a Li
 Copy `data.bookingUrl` from the API response and share it with guests. The booking page shows the meetings in order and offers start times when all of them fit back to back. The guest chooses one start time for the whole sequence, and each meeting gets its own booking.
 
 If the team doesn't have a slug, the API returns no booking URL.
+
+<Frame>
+  <img src="/images/sequences/sequence-booking.png" alt="A sequence booking page showing two meetings in order and available start times" />
+</Frame>
 
 ## Get notified when someone books a sequence
 
