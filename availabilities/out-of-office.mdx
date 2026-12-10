@@ -70,7 +70,7 @@ When Deel is installed for a team or organization, its mapping applies to the en
 
 Organizations can email people when a member goes out of office but still hosts upcoming bookings during that time. This helps admins reassign or reschedule those bookings before they're missed.
 
-To set it up, go to **Settings → Organization → General** and turn on **Email members about booking conflicts with out of office**. Then choose who gets the email under **Notify**.
+**Email members about booking conflicts with out of office** is on by default. To change who gets emails, go to [**Settings** > **Organization** > **General**](/enterprise/organization-profile-and-general#booking-notifications) and open **Notify**.
 
 <Frame>
   <img src="/images/availability/ooo-booking-conflict-notifications.png" alt="The out of office booking conflict email setting in organization General settings, with the Notify dropdown" />
@@ -78,10 +78,10 @@ To set it up, go to **Settings → Organization → General** and turn on **Emai
 
 You can pick:
 
-- **Default (owners and admins)**: all organization owners and admins.
-- **A specific role**: everyone with that role, including custom roles. Only roles that can see bookings across the organization can be picked. Roles without that access are marked **Missing booking access**.
+- **Default (owners and admins)**: accepted organization owners and admins.
+- **A specific role**: accepted members with that role receive the email instead of owners and admins. You can choose a built-in or custom role, but it must have access to bookings across the organization. Roles without that access are marked **Missing booking access**. If no one holds the selected role, Cal.com doesn't fall back to owners and admins.
 
-The email lists the member's accepted bookings that overlap the out of office period. Private notes on the entry aren't included. If someone else created the entry for the member, the member also gets a copy.
+The email lists the member's upcoming accepted bookings in that organization that overlap the out of office period. Private notes on the entry aren't included. The member is excluded from the recipient list, but gets a separate copy if someone else created the entry for them.
 
 ## How OOO affects bookings
 
