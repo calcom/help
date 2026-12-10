@@ -1,6 +1,6 @@
 ---
 title: "Organization profile and general settings"
-description: "Set your organization's name, logo, banner, URL and branding, and choose the default timezone, time format and start of week."
+description: "Manage your organization's profile, branding, member preferences, public booking pages and notifications."
 ---
 
 Organization owners and admins manage these under **Settings** > **Organization**. Members can open the Profile page, but only see a read-only summary.
@@ -39,9 +39,100 @@ Lower on the Profile page, you can set how all booking pages in your organizatio
 
 ## General
 
-Go to **Settings** > **Organization** > [**General**](https://app.cal.com/settings/organizations/general) to set the organization's default **Timezone**, **Time format** (12-hour or 24-hour) and **Start of week**. Click **Update** to save.
+Go to **Settings** > **Organization** > [**General**](https://app.cal.com/settings/organizations/general) to manage preferences, booking pages and notifications across your organization.
 
-Time format only changes how times show inside Cal.com, not on public booking pages.
+### Language, timezone and time formats
+
+Click **Update** after changing these preferences.
+
+| Setting | What it does |
+|---|---|
+| **Language** | Leave it on **Members choose their own** to let members set their language. Choosing a language updates and locks the member language. It also sets the language for some booking and invitation emails. |
+| **Member time format** | Choose **12-hour** or **24-hour** to require that format for members inside Cal.com, or choose **Members choose their own**. This does not control what visitors see. |
+| **Timezone** | Sets the organization's default timezone. It doesn't change members' availability schedules or lock the timezone visitors see. To do that for a Link, use [Lock timezone on booking page](/event-types/timezone-lock). |
+| **Start of week** | Sets the organization's first day of the week. A public booking calendar uses the [Link's start-of-week setting](/event-types/start-of-week) or the host's preference. |
+| **Time format** | Controls the public booking calendar. **24-hour** forces 24-hour times and hides the visitor's format switch. **12-hour** lets visitors use or change their own format; it does not force 12-hour times. |
+
+<Frame>
+  <img src="/images/organizations/general-preferences.png" alt="Organization General settings for language, member time format, timezone, start of week, and public booking time format" />
+</Frame>
+
+### Booking terminology
+
+Replace selected labels for **Organizer**, **Guest** and **Event** on booking pages and in booking emails. You can set different wording for English and German. Use a singular noun or short phrase, or leave a field blank to keep Cal.com's wording. Click **Update** to save.
+
+<Frame>
+  <img src="/images/organizations/general-terminology.png" alt="Organizer, Guest, and Event fields for English and German under Booking terminology" />
+</Frame>
+
+### Cal Video embed domains
+
+Add the sites where your app embeds Cal Video calls for your organization's bookings. This is for video calls, not for [embedding a booking calendar](/embedding/adding-embed).
+
+Click **Add domain**, enter the site's origin, then click **Save**. You can enter up to five origins. For example, enter `https://app.example.com`, not a full page URL or a wildcard. Add each subdomain you use separately.
+
+<Frame>
+  <img src="/images/organizations/general-domains.png" alt="Cal Video embed domains card with an example origin and Add domain and Save buttons" />
+</Frame>
+
+### Lock individual link creation
+
+Turn this on to stop members without permission to create Links at the organization level from creating personal Links. It doesn't block team Links or change Links assigned through Templates.
+
+<Frame>
+  <img src="/images/organizations/general-links.png" alt="Lock individual link creation toggle in Organization General settings" />
+</Frame>
+
+When you turn it on, choose what to do with existing personal Links:
+
+- **Hide individual links** removes them from member profiles but keeps their existing booking URLs working.
+- **Delete individual links** removes the Links, so their booking URLs no longer work.
+
+<Frame>
+  <img src="/images/organizations/general-lock-dialog.png" alt="Confirmation dialog with options to hide or delete members' existing personal Links" />
+</Frame>
+
+### Turn off Cal.ai features
+
+Turn this on to disable the Cal.ai assistant, Cal Video transcription and AI notes for your organization. Members go to **Links** instead of **Home**. Cal Video calls can still take place without transcription or AI notes.
+
+<Frame>
+  <img src="/images/organizations/general-ai.png" alt="Turn off Cal.ai features toggle for the assistant, transcription, and AI notes" />
+</Frame>
+
+### Booking notifications
+
+- **Get notifications when your team has no availability** is off by default. For eligible team Links, two requests that find no time slots for the same member and Link within seven days trigger an email to that team's owners and admins. The seven days are a counting window, not a weekly email schedule. [Links created from Templates use a separate digest](/event-types/managed-events#no-availability-notifications).
+- **Email members about booking conflicts with out of office** is on by default. Accepted organization owners and admins receive the emails unless you choose a different role under **Notify**. See [Out of office booking conflict notifications](/availabilities/out-of-office#booking-conflict-notifications-for-organizations).
+- **Disable SMS notifications for phone-only booking links** turns off built-in booking texts when the booker provides a phone number instead of an email address. It's off by default and doesn't turn off SMS steps in workflows.
+
+<Frame>
+  <img src="/images/organizations/general-notifications.png" alt="Booking notification settings for no availability, out-of-office conflicts and the Notify role picker, and phone-only SMS" />
+</Frame>
+
+### Disable autofill on booking pages
+
+Turn this on to stop supported new booking forms from using details from a visitor's session or from URL parameters, including prefill values passed in a booking embed. It doesn't erase the answers or attendee details already saved on a booking when someone reschedules.
+
+<Frame>
+  <img src="/images/organizations/general-autofill.png" alt="Disable autofill on booking pages toggle in Organization General settings" />
+</Frame>
+
+### Allow members to be booked without email verification
+
+Eligible organizations can keep members' public booking pages reachable before they verify their email. Turning this on does not mark their email addresses as verified. The setting is off by default and is available to organizations that meet Cal.com's paid subscription requirements.
+
+<Frame>
+  <img src="/images/organizations/general-verification.png" alt="Allow members to be booked without email verification toggle in Organization General settings" />
+</Frame>
+
+### Move team to organization
+
+If you can manage an eligible standalone team, select it in **Move team to organization** and confirm. The team and its members join the organization. This move cannot be undone.
+
+<Frame>
+  <img src="/images/organizations/general-move.png" alt="Move team to organization card with the team selector and Move team to organization button" />
+</Frame>
 
 ## Related settings
 
