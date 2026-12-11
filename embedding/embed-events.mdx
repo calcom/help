@@ -56,22 +56,73 @@ You can listen to an event that occurs in embedded cal link as follows. You can 
 
 ### `bookingSuccessfulV2`
 
-_`It deprecates bookingSuccessful event.`_
+**Description:** Fires when a new booking is created through the embed. Use this event instead of the deprecated `bookingSuccessful` event. A booking can still be pending confirmation or require payment when this event fires.
 
-**Description:** When a fresh booking is successfully done. It might not be confirmed.
+**Properties:** Read these fields from `e.detail.data`, not directly from `e.detail`.
 
-**Properties:**
+| Property | Type | Description |
+| --- | --- | --- |
+| `uid` | `string` or `undefined` | Booking identifier. For a recurring booking, this is the first booking's identifier. |
+| `title` | `string` or `undefined` | Booking title. |
+| `startTime` | `string` or `undefined` | Start time of the booking (first occurrence for recurring bookings). |
+| `endTime` | `string` or `undefined` | End time of the booking (first occurrence for recurring bookings). |
+| `eventTypeId` | `number`, `null` or `undefined` | Event type identifier. |
+| `status` | `string` or `undefined` | Booking status, for example `ACCEPTED` or `PENDING`. |
+| `paymentRequired` | `boolean` | Whether the booking requires payment, not whether payment has been completed. |
+| `isRecurring` | `boolean` | Whether the booking is recurring. |
+| `allBookings` | Optional array of objects with `startTime` and `endTime` strings | Dates of the recurring bookings, including the first occurrence. Omitted for single bookings. |
+| `videoCallUrl` | Optional `string` | Video call URL, when available. |
 
-- `uid`: `string` | `undefined` - Unique identifier for the booking
-- `title`: `string` | `undefined` - Title of the booking
-- `startTime`: `string` | `undefined` - Start time of the booking
-- `endTime`: `string` | `undefined` - End time of the booking
-- `eventTypeId`: `number` | `null` | `undefined` - Event type id of the booking
-- `status`: `string` | `undefined` - Status of the booking
-- `paymentRequired`: `boolean` - Whether payment is required for the booking
-- `isRecurring`: `boolean` - Whether the booking is recurring
-- `allBookings`: `object` - Array of objects with `startTime` and `endTime`. Applicable only if `isRecurring` is `true`
-- `videoCallUrl`: `string` - URL of the video call
+The following is an illustrative payload for a single booking. Unavailable fields may be omitted when serialized as JSON.
+
+```json
+{
+  "uid": "example-booking-uid",
+  "title": "Intro call",
+  "startTime": "2027-01-12T14:00:00.000Z",
+  "endTime": "2027-01-12T14:30:00.000Z",
+  "eventTypeId": 123,
+  "status": "PENDING",
+  "paymentRequired": false,
+  "isRecurring": false
+}
+```
+
+#### Listen for a new booking
+
+After initializing your embed, register the listener before the visitor books. For a namespaced embed, use its namespace rather than the global `Cal` API. Replace `intro` with the namespace in your embed snippet.
+
+```js
+const onBookingCreated = (e) => {
+  const { uid, status, paymentRequired, isRecurring, allBookings } = e.detail.data;
+
+  // A recurring event represents the series, not a separate callback per date.
+  const occurrenceCount = isRecurring ? allBookings?.length : 1;
+
+  // Handle booking creation here, without assuming confirmation or payment.
+  console.log({ status, paymentRequired, occurrenceCount });
+  // Use uid, when available, to correlate with your backend.
+  if (!uid) return;
+  // Add your application-specific handling here.
+};
+
+Cal.ns.intro("on", {
+  action: "bookingSuccessfulV2",
+  callback: onBookingCreated,
+});
+```
+
+If your embed was initialized without a namespace, use `Cal("on", ...)` with the same callback. To remove the listener, call `"off"` on the same API with the same action and callback reference.
+
+<Note>
+  Do not use this browser event alone as proof of payment or confirmation. For actions that require a verified booking state, check the booking on your backend. See [Webhooks](/webhooks) for server-side notifications. Rescheduling and dry runs have their own events below.
+</Note>
+
+#### Migrate from `bookingSuccessful`
+
+The V2 event deliberately sends a smaller payload. Update integrations that read nested objects such as `data.booking` or `data.eventType` to use the top-level `uid` and `eventTypeId` fields where appropriate. Use `startTime` and `endTime` instead of the legacy `date` and `duration`, and use `status` to inspect booking state rather than assuming the legacy `confirmed` flag is still present. The V2 payload does not include the legacy `organizer` object.
+
+Listen to the V2 event only for new-booking handling so that integrations do not count the same single booking twice when both legacy and V2 events are emitted.
 
 ### `rescheduleBookingSuccessfulV2`
 
