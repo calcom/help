@@ -3,6 +3,10 @@
   "theme": "mint",
   "redirects": [
     {
+      "source": "/apps-and-integrations/pipedrive",
+      "destination": "/apps-and-integrations/apps"
+    },
+    {
       "source": "/event-types/eventtype-id",
       "destination": "/event-types/link-id"
     },
@@ -98,6 +102,7 @@
                   "quick-start/create-account",
                   "quick-start/complete-onboarding",
                   "quick-start/home-cal-agent",
+                  "quick-start/companion-apps",
                   "quick-start/customization",
                   "quick-start/calendar"
                 ]
@@ -272,6 +277,7 @@
                       "event-types/managed-events",
                       "event-types/round-robin",
                       "event-types/collective-events",
+                      "event-types/event-type-sequences",
                       "event-types/dynamic",
                       "event-types/setup-location"
                     ]
@@ -295,6 +301,7 @@
                   "events/troubleshooting-events"
                 ]
               },
+              "contacts",
               {
                 "group": "Discover",
                 "icon": {
@@ -395,7 +402,8 @@
                   "embedding/prefill-booking-form-embed",
                   "embedding/utm-tracking-embed",
                   "embedding/embed-auto-forward-query-params",
-                  "embedding/embed-modal-focus"
+                  "embedding/embed-modal-focus",
+                  "embedding/customize-embed-css-variables"
                 ]
               },
               {
@@ -407,7 +415,8 @@
                 "pages": [
                   "auth-and-provision/scim-okta",
                   "auth-and-provision/scim-entra-id",
-                  "auth-and-provision/oidc-with-okta"
+                  "auth-and-provision/oidc-with-okta",
+                  "auth-and-provision/sso-setup"
                 ]
               },
               {
@@ -439,7 +448,6 @@
                   "apps-and-integrations/syncing-third-party",
                   "apps-and-integrations/attio",
                   "apps-and-integrations/hubspot",
-                  "apps-and-integrations/pipedrive",
                   "apps-and-integrations/salesforce"
                 ]
               },
@@ -450,7 +458,8 @@
                   "style": "solid"
                 },
                 "pages": [
-                  "privacy-and-compliance/google-calendar-privacy"
+                  "privacy-and-compliance/google-calendar-privacy",
+                  "privacy-and-compliance/elevenlabs"
                 ]
               },
               {

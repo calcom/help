@@ -43,16 +43,15 @@ This also applies when you enable the **Assign all team members** toggle. A warn
 
 ## No-availability notifications
 
-When a booker visits a booking link created from a template and sees no available time slots, organization admins are notified so they can fix the issue. For templates, Cal.com sends a single **digest email** instead of individual emails for each affected member. This prevents inbox overload when many members have no availability at the same time.
+To notify team owners and admins about empty availability, turn on **Get notifications when your team has no availability** in [**Settings** > **Organization** > **General**](/enterprise/organization-profile-and-general#booking-notifications). The setting is off by default.
+
+- **Links not created from a Template:** The second request that finds no available time slots for the same member and Link within seven days triggers an email to that team's owners and admins. The requests don't have to come from the same visitor. Cal.com doesn't send a recurring weekly email.
+- **Links created from a Template:** Cal.com sends one **digest email** to that team's owners and admins when requests find no availability for at least two different members on the same Template within about an hour. Repeated requests for just one member don't trigger the digest.
 
 The digest email includes:
 
-- The name of the template
-- A list of all team members who had no availability
+- The affected Link
+- The names of team members whose Links had no availability
 - A link to check team availability settings
 
-Digest emails are sent at most once every 24 hours per template. To receive these notifications, an organization admin must enable the **Get notifications when your team has no availability** toggle in organization settings.
-
-<Note>
-  This setting applies to the entire organization. Go to **Settings** → **Organization** → **General** and enable the no-availability notifications toggle.
-</Note>
+Cal.com sends at most one digest every 24 hours for each Template.
