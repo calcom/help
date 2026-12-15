@@ -402,6 +402,7 @@
                   "embedding/prefill-booking-form-embed",
                   "embedding/utm-tracking-embed",
                   "embedding/embed-auto-forward-query-params",
+                  "embedding/embed-modal-focus",
                   "embedding/customize-embed-css-variables"
                 ]
               },
