@@ -1,0 +1,58 @@
+---
+title: "Book any time"
+description: "Override your availability, calendar conflicts, buffers, and booking limits to book or reschedule a meeting on behalf of a guest."
+---
+
+**Book any time** lets a signed-in host open one of their Links and book a meeting on behalf of a guest at any date and time, including outside their normal working hours, without changing their availability schedule or adding a [date override](/availabilities/date-overrides).
+
+Only signed-in hosts (and authorized team or organization admins) see the **Book any time** toggle. Guests never see it and continue to see your normal availability.
+
+## Where to find it
+
+Open any personal, round-robin, collective, or managed Link while signed in to Cal.com:
+
+- **Desktop Month view:** in the centered toolbar below the booking card.
+- **Narrow Month, Week, Column, and mobile views:** under **Booking options** at the bottom of the event details panel (or next to the time list if details are hidden).
+
+## Book a meeting on behalf of a guest
+
+1. Sign in to Cal.com and open the Link you want to use. You can use an existing Link, or create a [hidden Link](/event-types/create-secret) if you do not want it listed on your public profile.
+2. Turn on **Book any time**.
+3. Pick a date and time. Normally open times show a **green dot**; overridden times show a **red dot** with the primary reason underneath:
+   - **Outside hours:** outside your configured availability schedule
+   - **Busy:** overlaps a conflict on your connected calendar
+   - **Buffer:** falls inside a before- or after-event buffer
+   - **Inside minimum notice:** closer than the Link's minimum booking notice
+   - **Away:** falls during an Out of Office period
+   - **Outside window:** outside the Link's future booking window
+   - **Limit reached:** exceeds a booking frequency or duration limit
+4. Enter the guest's name and email (the form switches to booking for a guest instead of prefilling your own details).
+5. Review the confirmation notice if the slot overrides any restrictions, then confirm the booking.
+
+Cal.com creates the booking and sends the guest the standard confirmation email and calendar invite. The booking's **History** tab (under **Bookings**) records that **Book any time** was used along with which restrictions were overridden.
+
+<Note>
+  Calendar overlay is disabled while **Book any time** is turned on.
+</Note>
+
+## Team Links and choosing a host
+
+- **Ordinary hosts** can only override their own availability. They cannot pick a teammate or override a teammate's calendar.
+- **Team and organization admins or owners** (with availability-read and booking-update permissions) also see a searchable **Choose a host** picker on round-robin Links. Choosing a host and turning on **Book any time** work independently: you can assign a booking to a specific host while still respecting their normal availability, or turn on **Book any time** to override their restrictions.
+- **Round-robin Links:** fixed hosts and other required host groups keep their normal availability and limits. Bookings created on behalf of a rotating host still count toward normal round-robin fairness and weights.
+- **Collective Links:** overriding your own availability keeps other required participants' availability and limits enforced.
+
+## What stays enforced
+
+**Book any time** overrides your schedule hours, calendar conflicts, buffers, minimum notice, booking window, and booking limits, while keeping these rules active:
+
+- **Seat capacity** on [seated Links](/event-types/offer-seats) (full slots cannot be selected)
+- **Live slot holds** and **routing rules**
+- **Other required participants' availability** on collective and multi-group team Links
+- **Confirmation, payment, and cancellation settings** configured on the Link
+
+## Related
+
+- [Reschedule with busy slot indicators](/bookings/host-reschedule-busy-slots)
+- [Date overrides](/availabilities/date-overrides)
+- [Manage a booking](/bookings/manage-a-booking)
