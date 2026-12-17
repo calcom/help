@@ -71,11 +71,15 @@ Replace selected labels for **Organizer**, **Guest** and **Event** on booking pa
 
 Add the sites where your app embeds Cal Video calls for your organization's bookings. This is for video calls, not for [embedding a booking calendar](/embedding/adding-embed).
 
+Your organization must have Cal Video booking rooms enabled, and the booking must be on an organization Link with **Cal Video** as its location. The embed doesn't support older Cal Video calls or standalone rooms. Booking hosts and guests can join from your app once it authorizes them for that booking. The Link's guest admission rules still apply.
+
 Click **Add domain**, enter the site's origin, then click **Save**. You can enter up to five origins. For example, enter `https://app.example.com`, not a full page URL or a wildcard. Add each subdomain you use separately.
 
 <Frame>
   <img src="/images/organizations/general-domains.png" alt="Cal Video embed domains card with an example origin and Add domain and Save buttons" />
 </Frame>
+
+Share the [Cal Video customer embed developer guide](https://cal.com/docs/features/cal-video-customer-embed) with the people building your app. It explains how to verify who can join and request a booking video token for each participant.
 
 ### Lock individual link creation
 
