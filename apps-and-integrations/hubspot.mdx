@@ -29,6 +29,62 @@ This option is available for round robin events. When this option is enabled, yo
 #### If attendee has a free email domain, skip the ownership check and round robin as normal
 If this option is enabled, if the attendee has a free email domain (ex. gmail.com) then ignore any HubSpot ownership checks.
 
+#### On booking, write to contact record
+
+Copy answers from your Cal.com booking questions into properties on the attendee’s HubSpot contact record. This is separate from writing to the HubSpot meeting record. Before you start, make sure HubSpot is installed.
+
+<Steps>
+  <Step title="Open the Link">
+    Go to **Links** and open the Link you want to configure.
+
+    <Frame>
+      <img src="/images/hubspot/open-product-demo-link.png" alt="The Product demo Link highlighted in the Links list" />
+    </Frame>
+  </Step>
+  <Step title="Find the booking questions">
+    Under **Booking experience**, select **Booking form**. In **Booking questions**, click **Edit** next to the question you want to map.
+
+    <Frame>
+      <img src="/images/hubspot/edit-booking-question.png" alt="Booking form and the Edit button beside the Job title question highlighted" />
+    </Frame>
+  </Step>
+  <Step title="Copy each identifier">
+    Copy the **Identifier** below **Label**. Repeat for each question you want to map. Use the exact identifier shown in your Link, including capitalization and punctuation.
+
+    <Frame>
+      <img src="/images/hubspot/copy-booking-question-identifier.png" alt="The Identifier field highlighted in the Job title question editor, showing job-title" />
+    </Frame>
+  </Step>
+  <Step title="Open the HubSpot contact settings">
+    Under **AI & Automation**, select **Apps**. Turn on the **HubSpot** switch if it’s off. Turn on **On booking, write to contact record**, then click **Add first field**.
+
+    <Frame>
+      <img src="/images/hubspot/enable-contact-record-writes.png" alt="The HubSpot On booking, write to contact record switch highlighted on the Apps tab" />
+    </Frame>
+  </Step>
+  <Step title="Map the contact properties">
+    Enter the HubSpot property’s **internal name** in **Field name**, not its display label. For a free-text answer, choose **Text** under **Field type**. In **Value**, put the Cal.com question’s identifier inside curly braces. For example:
+
+    | Booking question | Field name in HubSpot | Value in Cal.com |
+    | --- | --- | --- |
+    | Job title | `jobtitle` | `{job-title}` |
+    | Company | `company` | `{company}` |
+
+    The values in the table are examples. Replace the text inside the braces with the identifiers you copied in the previous step.
+
+    Under **When to write**, choose **On every booking** to update the property each time or **Only if field is empty** to keep existing values. Click the checkmark to save each row, then **Add new field** to add another. When you’re finished, click **Done**.
+  </Step>
+  <Step title="Save the Link">
+    Click **Save** at the top of the Link editor.
+
+    <Frame>
+      <img src="/images/hubspot/save-contact-property-mappings.png" alt="The HubSpot contact mappings for jobtitle and company with the Link editor Save button highlighted" />
+    </Frame>
+  </Step>
+</Steps>
+
+The contact mapping also supports **Date**, **Phone**, **Checkbox**, and **Custom** fields. For fixed text and UTM tracking values, see [Mapping data from Cal.com to HubSpot](#mapping-data-from-cal-com-to-hubspot).
+
 #### On booking, write to event object
 
 <Warning>
