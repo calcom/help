@@ -1,9 +1,83 @@
 ---
 title: 'Routing Overview'
 ---
-# What is Routing in Cal.com?
+Use a routing form to ask visitors a question before they book. Their answers determine which booking Link, external URL, or message they see.
 
-Routing in Cal.com is a powerful feature that helps individuals, teams, and organizations efficiently distribute meetings to the right event or team members based on predefined rules. Whether you need to balance workload, match leads with the right representatives, or ensure specialized team members handle specific cases, Routing allows you to optimize scheduling with precision and flexibility.
+## Set up your first routing form
+
+This example asks for a company name and sends matching visitors to a **Product demo** Link. [Create the Link](/event-types/create-first-event) before setting up the form, or use a Link that already exists.
+
+<Steps>
+  <Step title="Open Routing">
+    Select **Routing** in the sidebar. To set up a form for a team, select that team's tab.
+  </Step>
+  <Step title="Start a new form">
+    Click **New** (or **Create** if there aren't any forms yet).
+
+    <Frame>
+      <img src="/images/routing/start-routing-form.png" alt="The New button highlighted on the Routing page" />
+    </Frame>
+  </Step>
+  <Step title="Choose manual setup">
+    Click **Create form manually** in the routing assistant.
+
+    <Frame>
+      <img src="/images/routing/create-routing-form-manually.png" alt="Create form manually highlighted in the routing assistant" />
+    </Frame>
+  </Step>
+  <Step title="Name the form">
+    Enter `Demo intake` and click **Continue**.
+  </Step>
+  <Step title="Add a question">
+    In **Form**, click **Add question**.
+  </Step>
+  <Step title="Set up the question">
+    Enter `Company name` in **Label** and `company-name` in **Identifier**. Set **Type** to **Short text** and **Required** to **Yes**.
+
+    <Frame>
+      <img src="/images/routing/routing-question-identifier.png" alt="The Company name routing question with company-name highlighted in Identifier" />
+    </Frame>
+  </Step>
+  <Step title="Open the route builder">
+    Select **Routing** at the top of the form editor.
+  </Step>
+  <Step title="Add a route">
+    Click **Add a new route**.
+  </Step>
+  <Step title="Set the matching condition">
+    Under **Conditions**, click **Add rule**. Select **Company name**, choose **Equals**, and enter `Example Co`. If more than one route matches, the first matching route wins.
+
+    <Frame>
+      <img src="/images/routing/configure-routing-rule.png" alt="The route condition checks whether Company name equals Example Co" />
+    </Frame>
+  </Step>
+  <Step title="Choose where the route sends visitors">
+    Under **Send Booker to**, select **Event redirect**, then select **Product demo**. If your Link isn't listed, check that the form and Link belong to the same team or are both personal. See [Route actions](#route-actions) for the other destinations.
+  </Step>
+  <Step title="Set the fallback">
+    Find **Otherwise**. Choose **Custom page** and enter a message to show when no route matches. This is separate from a fallback for matching hosts by attributes.
+
+    <Frame>
+      <img src="/images/routing/set-routing-fallback.png" alt="The Otherwise route shows a custom message when no conditions match" />
+    </Frame>
+  </Step>
+  <Step title="Save the form">
+    Click **Save**.
+  </Step>
+  <Step title="Test a matching answer">
+    Click **Preview**, enter `Example Co`, and click **Submit**. Confirm that the result points to **Product demo**. The preview doesn't submit a live response.
+
+    <Frame>
+      <img src="/images/routing/test-routing-result.png" alt="The Results panel shows an Event Redirect to the Product demo Link" />
+    </Frame>
+  </Step>
+  <Step title="Test a nonmatching answer">
+    Reset the preview and submit a different company name. Confirm that the result shows your fallback message.
+  </Step>
+  <Step title="Copy the public form link">
+    Open the form's actions menu and select **Copy link to form**. Share this link, not the editor URL.
+  </Step>
+</Steps>
 
 ---
 
@@ -11,7 +85,7 @@ Routing in Cal.com is a powerful feature that helps individuals, teams, and orga
 
 ### 1. Attribute-Based Routing
 
-One of Cal.com’s standout capabilities is **Attributes**—a feature that allows organizations to tag users with specific attributes and use them in routing logic.
+Organizations can assign **Attributes** to team members and use them in routing rules.
 
 **How It Works:**
 
@@ -70,15 +144,15 @@ Cal.com allows you to route prospects based on **Salesforce ownership**. Ownersh
 
 ### 5. Routing trace
 
-Every time Cal.com routes a booking, it records a **routing trace** — a log of the routing decisions that led to the final host assignment. You can view the routing trace from two places:
+Every time Cal.com routes a booking, it records a **routing trace**, a log of the decisions that led to the final host assignment. You can view it from two places:
 
-- **Bookings list** — open the actions menu (three-dot icon) on any booking and select **View routing trace**.
-- **Booking detail page** — a **Routing trace** badge appears in the booking details section. Click it to open the full trace.
+- **Bookings list:** Open the actions menu (three-dot icon) on any booking and select **View routing trace**.
+- **Booking detail page:** Click the **Routing trace** badge in the booking details section.
 
 Routing traces are available for bookings created through routing forms and for bookings routed directly via CRM integrations such as Salesforce. This means you can inspect how Cal.com selected the host even when the booking did not go through a routing form.
 
 <Note>
-  Routing traces are visible to organization and team admins. They appear automatically — no additional configuration is required.
+  Routing traces are visible to organization and team admins. They appear automatically without additional configuration.
 </Note>
 
 ---
@@ -97,9 +171,9 @@ This method provides a seamless user experience while maintaining centralized ro
 
 Each route in a routing form ends in one of three actions:
 
-- **Event Redirect** — Send the booker to a Cal.com booking link (the most common option for team scheduling).
-- **External Redirect** — Send the booker to a URL outside Cal.com (for example, a thank-you page or a `mailto:` link).
-- **Custom Page Message** — Show a static message on the form instead of redirecting.
+- **Event redirect**: Select a Cal.com booking Link, such as **Product demo**.
+- **External redirect**: Enter a destination URL, such as `https://example.com/thank-you`.
+- **Custom page**: Enter the message the visitor should see instead of being redirected.
 
 ### Supported URLs for External Redirect
 
@@ -126,13 +200,8 @@ Any other scheme (such as `javascript:`, `data:`, `file:`, or protocol-relative 
 
 ---
 
-## Getting Started with Routing
+## Next steps
 
-1. **Define Routing Rules:** Set up rules based on attributes like location, role, or language.
-2. **Configure Fallbacks:** Ensure a smooth backup booking process.
-3. **Integrate Routing Forms:** Connect client-side forms with URL parameter support.
-
----
-
-By leveraging Cal.com Routing, organizations can optimize their scheduling workflows, enhance user experience, and ensure the right person is always available at the right time.
-
+- [Carry answers into booking questions](/routing/connect-routing-form-to-booking-questions).
+- [Match answers to team members' attributes](/routing/routing-with-attributes).
+- [Use your own form with Headless Routing](/routing/headless-routing).

@@ -32,36 +32,40 @@ The headless routing flow follows these steps:
 
 ## Implementation Steps
 
-### 1. Create Your Routing Form
+<Steps>
+  <Step title="Set up the Cal.com form">
+    Follow [Set up your first routing form](/routing/routing-overview#set-up-your-first-routing-form). Add a Cal.com question for each answer you need for routing.
+  </Step>
+  <Step title="Copy each question identifier">
+    In the form editor, select **Form** and copy the **Identifier** of each field you want to send, such as `company-name`.
 
-First, create a Routing Form in Cal.com with fields that will receive data from your external form:
+    <Frame>
+      <img src="/images/routing/routing-question-identifier.png" alt="The routing form shows company-name in the Identifier field" />
+    </Frame>
+  </Step>
+  <Step title="Set the router URL">
+    Use `/router` on your Cal.com booking domain. Set `form` to the underlying routing form ID, not the abbreviated path segment shown in newer editor and public URLs.
 
-1. Navigate to [Routing Forms](https://app.cal.com/routing)
-2. Create a new Routing Form
-3. Add fields that match the data you'll collect:
-   - Use clear field identifiers (e.g., `firstName`, `lastName`, `email`, `companySize`)
-   - These identifiers will be used as URL parameter names
-4. Configure routing logic based on these fields
+    If you use the organization API, list forms with `GET /v2/organizations/{orgId}/routing-forms` and copy the `id` of the form you want. If you already have a URL with a full UUID, use that UUID.
+  </Step>
+  <Step title="Add each answer to the URL">
+    Use the Cal.com identifiers as parameter names, including any required fields. Use `URLSearchParams` so spaces, plus signs, and other characters are encoded correctly.
 
-### 2. Prepare Your External Form
-
-Your external form should:
-- Collect the necessary information
-- Match field names to your Routing Form identifiers
-- Construct the URL with parameters
-
-### 3. Pass Data via URL Parameters
-
-Construct the headless routing URL with your form data:
-
-```
-https://your-org.cal.com/router?form=YOUR_FORM_ID&firstName=John&lastName=Doe&email=john@example.com&companySize=10-100
-```
-
-**Important considerations:**
-- URL encode special characters (e.g., `+` becomes `%2B`)
-- All parameter names must match your Routing Form field identifiers
-- The `form` parameter should be the your Routing Form ID that you see on in your Routing Form URL. e.g. for `https://app.cal.com/routing/route-builder/8cfd7889-9043-4e20-9a09-db8e2c9f747c`, the Routing Form ID is `8cfd7889-9043-4e20-9a09-db8e2c9f747c`
+    ```js
+    const routerUrl = new URL("https://your-org.cal.com/router");
+    routerUrl.search = new URLSearchParams({
+      form: "8cfd7889-9043-4e20-9a09-db8e2c9f747c",
+      "company-name": "Example Co",
+    }).toString();
+    ```
+  </Step>
+  <Step title="Test the URL">
+    Open the generated URL with synthetic answers. Check that the result matches the same answers submitted through the public Cal.com form. Repeat with answers that should reach **Otherwise**.
+  </Step>
+  <Step title="Connect your external form">
+    After a visitor successfully submits your form, send them to the generated URL with their answers in place of the examples.
+  </Step>
+</Steps>
 
 ---
 
@@ -88,7 +92,7 @@ For example, if you have a `service` attribute, you can pass it directly:
 /router?form={FORM_ID}&service=Technical%20Support&email=user@example.com
 ```
 
-Cal.com will automatically match this to team members who have the "Technical Support" attribute assigned.
+If the route matches the **Service** form answer against the team's **Service** attribute, the result filters hosts to eligible team members with **Technical Support** assigned. The query parameter sends a form answer; it does not select a host by itself.
 
 **[Learn more about setting up attribute-based routing →](/routing/routing-with-attributes)**
 
