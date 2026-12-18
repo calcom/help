@@ -9,15 +9,20 @@ This guide walks you through how to set up a Round Robin Team Event that routes 
 
 ## Setting Up a Round Robin Team Event
 
-1. **Ensure a Team exists**
-   If not already created, go to your organization and create a Team. For example, a team named `Sales` with the slug `sales`.
-      ![Team](../images/routing/team.webp)
-
-1. **Create a Round Robin Booking Link**
-   - Create this event under the team you just set up.
-      ![Create Round Robin Event](../images/routing/new-round-robin.webp)
-   - **Important**: Enable the setting `Add all team members, including future members`. This ensures team members are selected dynamically based on attributes.
-         ![](../images/routing/all-future-members.webp)
+<Steps>
+  <Step title="Choose the team">
+    Open **Teams** and choose a team in your organization, such as **Sales**.
+  </Step>
+  <Step title="Create a team Link">
+    In **Links**, create a **Round robin** Link for that team.
+  </Step>
+  <Step title="Choose the eligible hosts">
+    In the Link editor, open **Setup → Assignment**. Turn on **Add all team members, including future members** if all members should be eligible before attributes narrow the list.
+  </Step>
+  <Step title="Save the Link">
+    Click **Save**.
+  </Step>
+</Steps>
 
 ---
 
@@ -25,42 +30,51 @@ This guide walks you through how to set up a Round Robin Team Event that routes 
 
 Attributes let you define filters that team members can be matched against.
 
-1. Go to [Organization Attributes](https://app.cal.com/settings/organizations/attributes)
-2. Create one or more attributes.
-   - For matching use cases, **Multi Select** is a great option—especially when team members might belong to multiple attribute values.
-   - Example: Create an attribute with the name `Service (Attribute)` to clearly indicate it's used in attribute-based routing.
-   ![](../images/routing/attribute.webp)
-3. **Assign the attribute** to one or more team members. **This step is critical**.
-   ![](../images/routing/assign-member.webp)
+<Steps>
+  <Step title="Open organization attributes">
+    Go to [Organization Attributes](https://app.cal.com/settings/organizations/attributes).
+  </Step>
+  <Step title="Create a service attribute">
+    Create a **Single Select** attribute named `Service` with values such as `Technical Support` and `Sales`.
+  </Step>
+  <Step title="Assign the attribute value to a host">
+    Give at least one member of the Link's team the **Technical Support** value. Creating the attribute alone does not make any hosts match.
+  </Step>
+</Steps>
 ---
 
 ## Setting Up a Routing Form
 
-1. Navigate to [Routing Forms](https://app.cal.com/routing)
-2. Create a new Routing Form **under the same team** as your booking link.
-   ![](../images/routing/create-routing-form.webp)
-3. Add fields that you want bookers to fill out.
-   - It's recommended to include an `Email` field with the identifier `email` to enable integrations with CRMs and contact lookup tools.
-   - Refer to [this guide](https://cal.com/help/apps-and-integrations/assign-people#option-2-based-on-emails) for more.
-4. Create another field that matches the **options** from the attribute you set up.
-   - The **name and identifier don't have to match** the attribute name.
-   - Example: A `Service` field with identifier `service`, where the options are identical to those in `Service (Attribute)`.
-   ![](../images/routing/routing-form-fields.webp)
+Follow the form creation steps in [Routing Overview](/routing/routing-overview#set-up-your-first-routing-form) and select the **same team** as the Round robin Link. In **Form**, add a **Single-choice selection** question labeled **Service** with identifier `service`. Give it the same option labels as your attribute, such as **Technical Support**. The form question and the attribute do not need the same name.
 
 ---
 
 ## Connecting the RR Team Event, Attributes, and Routing Form
 
-1. In your Routing Form, go to the **Routing** tab
-2. Click `Add a new Route`
-3. Link the Routing Form field to the corresponding Attribute
-   - For example, connect the `Service (Attribute)` to the `Service` field in your Routing Form
-   ![](../images/routing/routing-attributes.webp)
+<Steps>
+  <Step title="Open the route builder">
+    In the form editor, select **Routing**.
+  </Step>
+  <Step title="Add a route">
+    Click **Add a new route**.
+  </Step>
+  <Step title="Choose the team Link">
+    Under **Send Booker to**, select **Event redirect** and choose your Round robin Link.
 
-4. Click **Test Preview** on the left
-   - Input a value that exists in both the Routing Form field and the Attribute
-   - The system should now route the booking to a team member with that value assigned in their attributes
-   ![](../images/routing/test-preview.webp)
+    <Frame>
+      <img src="/images/routing/configure-routing-rule.png" alt="The Routing tab shows Conditions and the Event redirect selector under Send Booker to" />
+    </Frame>
+  </Step>
+  <Step title="Match hosts to the answer">
+    Under **And connect with specific team members**, click **Add rule**. Select the **Service** attribute, choose **Equals**, then choose **Value of field 'Service'** as the value. Choose the field option rather than the fixed **Technical Support** value so the rule uses each visitor's answer.
+  </Step>
+  <Step title="Save the route">
+    Click **Save**.
+  </Step>
+  <Step title="Check the host match">
+    Click **Preview**, choose **Technical Support**, and click **Submit**. Check the matching team members in the results. A match makes a host eligible; it doesn't guarantee they have an available slot.
+  </Step>
+</Steps>
 ---
 
 ## Sending Leads or Visitors to the Router
@@ -69,16 +83,7 @@ There are two ways to use the Routing setup for collecting bookings:
 
 ### 1. Using the Cal.com Routing Form Public Page
 
-- You can find the public link for your Routing Form in the UI
-   ![](../images/routing/share-url.webp)
-- The URL will look like:
-
-```
-app.cal.com/forms/{FORM_ID}
-```
-
-Share this link with your leads or embed it in your site.
-![](../images/routing/routing-form-id.webp)
+Open the routing form's actions menu and select **Copy link to form**. Share that public link with visitors or embed the form in your site.
 
 ### 2. Using Your Own Form with Headless Router (Embed Mode)
 
@@ -100,4 +105,3 @@ This gives you full control over your form UI while keeping Cal.com as the routi
 ---
 
 You’ve now set up a powerful attribute-based Round Robin routing system that integrates seamlessly with your team structure and forms.
-

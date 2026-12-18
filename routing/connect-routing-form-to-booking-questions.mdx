@@ -41,18 +41,43 @@ Cal.com allows you to connect routing form fields to booking questions using **m
 
 When creating a field in your routing form, note the **identifier** you assign to it.
 
+<Frame>
+  <img src="/images/routing/routing-question-identifier.png" alt="The routing form’s Company name question has the identifier company-name" />
+</Frame>
+
 **Example:**
 - **Field Label**: "What company are you with?"
 - **Field Identifier**: `company-name`
 
 ### Step 2: Create a Matching Booking Question
 
-In your booking link's booking questions section:
+<Steps>
+  <Step title="Open the destination Link">
+    Open **Links** and select the Link chosen in your routing form's **Event redirect** action.
+  </Step>
+  <Step title="Find Booking questions">
+    Under **Booking experience**, select **Booking form**.
+  </Step>
+  <Step title="Open the question editor">
+    Under **Booking questions**, click **Add question**, or click **Edit** next to an existing question.
+  </Step>
+  <Step title="Match the identifier">
+    Enter the exact **Identifier** from the routing form, such as `company-name`. The labels can differ. For a text answer, use **Short Text**.
 
-1. Go to **Advanced** → **Booking Questions**
-2. Create a new booking question
-3. Use the **exact same identifier** as your routing form field
-4. Set the field type to match your routing form field
+    <Frame>
+      <img src="/images/routing/match-booking-question-identifier.png" alt="The Link’s Add question dialog uses the same company-name identifier" />
+    </Frame>
+  </Step>
+  <Step title="Save the question">
+    Click **Add** for a new question or **Save** when editing one.
+  </Step>
+  <Step title="Save the Link">
+    Click **Save** at the top of the Link editor.
+  </Step>
+  <Step title="Verify the answer is prefilled">
+    Open the public routing form and submit a synthetic answer that matches the route. On the destination Link, choose a time and check that the matching booking question already contains your answer. You don't need to complete a booking to check prefill.
+  </Step>
+</Steps>
 
 **Example:**
 - **Question**: "Company Name"
@@ -135,7 +160,7 @@ Routing Form Fields → Booking Questions
 company-name → company-name
 employee-count → employee-count  
 budget-range → budget-range
-timeline → project-timeline
+timeline → timeline
 ```
 
 ---
@@ -148,6 +173,7 @@ timeline → project-timeline
 - ✅ Field types are compatible
 - ✅ Booking question is properly saved
 - ✅ Booking link has the booking question configured
+- ✅ Your organization hasn't [disabled autofill on booking pages](/enterprise/organization-profile-and-general#disable-autofill-on-booking-pages)
 
 ### Data Not Appearing in Calendar Event
 - Hidden booking questions don't appear in calendar events
