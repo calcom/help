@@ -2,7 +2,7 @@
 title: Pre-fill fields/questions
 ---
 
-You can pre-fill all the fields/questions on the booking form by using their corresponding **identifiers** that you can see under Advanced -> Booking Questions.
+You can pre-fill booking form fields using their **identifiers**. To find an identifier, go to **Links**, open the Link, and select **Booking form** under **Booking experience**. Under **Booking questions**, click **Edit** next to the question.
 
 If an organization admin [disables autofill on booking pages](/enterprise/organization-profile-and-general#disable-autofill-on-booking-pages), those booking forms ignore prefill values in the URL.
 
@@ -84,7 +84,7 @@ When Attendee Phone is chosen as one of the locations as shown in the screenshot
 
 ## Pre-filling Attendee Phone - When used as a separate booking question
 
-Another way to ask for the attendee phone number is to toggle on the "Phone number" question in the Advanced -> Booking questions section. In that case, the correct approach to prefill the phone number is to use the `attendeePhoneNumber` param.
+Another way to ask for the attendee phone number is to turn on the **Phone number** question under **Booking form** → **Booking questions**. In that case, use the `attendeePhoneNumber` parameter to prefill it.
 
 ```
 ...other-params...&attendeePhoneNumber=%2B919999999999
