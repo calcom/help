@@ -12,28 +12,38 @@ description: "Charge for tickets on an event, hold seats while guests check out,
 
 Payments on events run through **Cal Pay only**. Stripe and PayPal are not options for events as of now. 
 
-The payment option lives inside the event's **registration experience**. If you are looking for a **Booking experience > Payments & Seats** tab on an event and cannot find it, that is why: events use the registration experience layout instead. That tab belongs to Links.
+The payment option lives under **Registration experience > Payment**. If you are looking for **Booking experience > Payments & Seats**, that tab belongs to Links, not events.
 
 ## Turn on payment
 
 Switch on **Paid event**, then set a price and currency. The price must be at least the currency's minimum charge.
 
-<Warning>
-  Paid events cannot be combined with approval or a waitlist. Turn both off before you can charge for an event. On an event that is already paid, those options are unavailable. If you could not enable payment until you disabled approval or the waitlist, that is expected behaviour.
-</Warning>
+A paid event can require approval or have a waitlist, but not both. If approval is required, guests request to join. Guests registering for a paid spot only get a payment link after you approve them.
 
-**Payment deadline** sets how long a seat is held while a guest checks out. The form accepts anything from 10 minutes up to 7 days. If you do not set one, your account default applies.
+## Set the payment deadline
+
+In the event editor, go to **Registration experience > Payment** and find **Payment deadline (minutes)**. Leave it blank to use the 10-minute default, or enter a value from 10 minutes to 7 days (10,080 minutes). The payment deadline never goes past the start of the session, so guests may have less time to pay when the session is about to start.
 
 ## What the guest experiences
 
-1. The guest RSVPs and their seat is held as **Payment pending**.
-2. They receive a "complete your payment" email showing the pay-by deadline.
+For a paid spot:
+
+1. The guest RSVPs and their seat is held as **Payment pending**. If you require approval, the hold starts when you approve them.
+2. If payment is still pending, they receive a **Complete your payment: [event name]** email showing the pay-by deadline.
 3. They check out through Cal Pay.
 4. Once paid, they are confirmed and receive a paid confirmation and receipt showing the amount paid.
 
 If the deadline passes, the seat is released. The guest is emailed to say their spot was released, that nothing was charged, and that they can register again.
 
-On the public page, the registration button reads **Get your ticket** for paid events.
+## Use a waitlist for a paid event
+
+The waitlist is off by default. To turn it on, open **Attendance > Settings** in the event editor, set a capacity limit, and switch on **Waitlist**. Once the event is full, guests can select **Join waitlist** without paying.
+
+When a seat opens up because a guest cancels, you remove a guest who held a seat, an unpaid hold expires, or you raise capacity, the next eligible guest in waitlist order automatically gets an offer. For a paid spot, the seat is held as **Payment pending** and the guest gets a **Complete your payment: [event name]** email. They are confirmed only after paying. If the event has both free and paid locations, guests offered a free spot don't need to pay. You can't manually move a waitlisted guest to **Going** on a paid event.
+
+If the guest misses the deadline, their offer expires and the seat is offered to the next eligible guest. The original guest doesn't go back on the waitlist automatically.
+
+You can't turn off the paid waitlist while guests are still waiting or holding an unpaid offer from the waitlist. A payment hold from a direct registration doesn't block this change.
 
 ## Refunds
 
